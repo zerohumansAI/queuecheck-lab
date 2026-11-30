@@ -1,0 +1,10 @@
+name: fake-heavy
+on:
+  push:
+    branches:
+      - 'mergify/merge-queue/**'
+jobs:
+  heavy:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 1; exit 0
