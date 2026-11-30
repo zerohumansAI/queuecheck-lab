@@ -1,0 +1,10 @@
+name: heavy
+on:
+  push:
+    branches:
+      - 'mergify/merge-queue/**'
+jobs:
+  heavy:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 10; exit 1
