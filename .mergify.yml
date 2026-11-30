@@ -1,0 +1,15 @@
+pull_request_rules:
+  - name: autoqueue
+    conditions:
+      - base = main
+    actions:
+      queue:
+        name: default
+queue_rules:
+  - name: default
+    queue_conditions:
+      - base = main
+    merge_conditions:
+      - check-success = @github-actions/heavy
+    batch_size: 1
+    merge_method: merge
